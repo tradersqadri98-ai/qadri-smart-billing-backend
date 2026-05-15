@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 const fs = require("fs-extra");
@@ -106,9 +107,14 @@ app.put("/orders/:id", async (req, res) => {
       error: error.message,
     });
 
+  }
+
 });
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
+
   console.log(`Server running on port ${PORT}`);
+
 });
