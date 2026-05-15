@@ -110,7 +110,44 @@ app.put("/orders/:id", async (req, res) => {
   }
 
 });
+app.put("/orders/:id", async (req, res) => {
 
+  try {
+
+    const orders = await fs.readJson(ORDERS_FILE);
+
+    const updatedOrders = orders.map((order) => {
+
+      if (order.id == req.params.id) {
+
+        return {
+          ...order,
+          status: req.body.status,
+        };
+
+      }
+
+      return order;
+
+    });
+    await fs.writeJson(ORDERS_FILE, updatedOrders, {
+      spaces: 2,
+    });
+
+    res.json({
+      success: true,
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+      success: false,
+      error: error.message,
+    });
+
+  }
+
+});
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
